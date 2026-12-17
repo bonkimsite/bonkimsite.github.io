@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>New work — Bon Kim</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="submit.css">
+<script src="work-markup.js" defer></script>
+<script src="site-data.js" defer></script>
+<script src="submit.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-title"><b>New work</b><span class="muted"> for bon.kim</span></div>
+  <div class="bar-actions">
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+    <button type="button" class="btn-quiet" id="open-file">Open a saved file</button>
+    <input type="file" id="open-input" accept=".json,application/json" hidden>
+    <button type="button" class="btn-quiet" id="start-over">Start over</button>
+  </div>
+</header>
+
+<div class="layout">
+  <main class="editor">
+    <section class="intro">
+      <p>Lay out a new work here, and see how it will look on the right as you go. When it’s ready, download the file at the bottom and send it by email.</p>
+      <p class="muted">Nothing leaves this computer until you download the file. Your progress is kept in this browser, so you can close the page and come back. If you’ll be away for more than a week, download the file to keep a copy; you can open it here again with “Open a saved file”.</p>
+    </section>
+
+    <section class="step" aria-labelledby="h-about">
+      <h2 id="h-about"><span class="num" aria-hidden="true">1</span>About the work</h2>
+      <div class="row">
+        <label class="field grow"><span class="label">Title</span>
+          <input id="f-title" type="text" autocomplete="off" spellcheck="true"></label>
+        <label class="field year"><span class="label">Year</span>
+          <input id="f-year" type="text" autocomplete="off" placeholder="2025"></label>
+      </div>
+      <label class="field"><span class="label">Details</span>
+        <textarea id="f-details" rows="3" placeholder="Interactive installation, dimensions variable&#10;Thermochromic ink on paper, aluminium, acrylic"></textarea>
+        <small>Small type under the title. One line each, as you’d like them to read.</small></label>
+      <div class="field" role="radiogroup" aria-labelledby="l-accent">
+        <span class="label" id="l-accent">Title colour</span>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="h-page">
+      <h2 id="h-page"><span class="num" aria-hidden="true">2</span>The page</h2>
+      <p class="hint">Photos, text and videos, from top to bottom. Move them with the arrows, or drag a block by its top bar.</p>
+      <ol class="blocks" id="blocks"></ol>
+      <p class="empty" id="blocks-empty">Nothing here yet. Start with a photo.</p>
+      <div class="adders">
+        <button type="button" class="btn-add" id="add-photo">+ Photo</button>
+        <button type="button" class="btn-add" id="add-photos">+ Photos side by side</button>
+        <button type="button" class="btn-add" id="add-text">+ Text</button>
+        <button type="button" class="btn-add" id="add-video">+ Video</button>
+        <input type="file" id="add-photo-input" accept="image/*" multiple hidden>
+        <input type="file" id="add-photos-input" accept="image/*" multiple hidden>
+      </div>
+      <div class="drop" id="drop">You can also drop several photos here at once. Each becomes its own photo, in order.</div>
+    </section>
+
+    <section class="step" aria-labelledby="h-side">
+      <h2 id="h-side"><span class="num" aria-hidden="true">3</span>The narrow column</h2>
+      <p class="hint">Shown to the right of the photos, and below them on phones: exhibitions, credits, thanks.</p>
+      <div class="field" id="sidebar-field">
+        <textarea id="f-sidebar" rows="8" placeholder="**Exhibitions:**&#10;Name of the show&#10;Venue, City&#10;2025&#10;&#10;**Credits:**&#10;Photos by …"></textarea>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="h-works">
+      <h2 id="h-works"><span class="num" aria-hidden="true">4</span>On the Works page</h2>
+      <div class="field">
+        <span class="label" id="l-thumb">Picture</span>
+        <div class="thumbs" id="thumbs" role="radiogroup" aria-labelledby="l-thumb"></div>
+        <small id="thumbs-note">Add a photo to the page first.</small>
+      </div>
+      <label class="field"><span class="label">Where it goes</span>
+        <select id="f-after"></select>
+        <small>The works are read left to right, top to bottom.</small></label>
+    </section>
+
+    <section class="step" aria-labelledby="h-notes">
+      <h2 id="h-notes"><span class="num" aria-hidden="true">5</span>Anything else?</h2>
+      <label class="field"><span class="label">Notes</span>
+        <textarea id="f-notes" rows="4" placeholder="Anything this form can’t do: “make the second photo bigger”, “the video should start at 1:20” …"></textarea>
+        <small>For whoever puts the work on the site. Not shown on the site.</small></label>
+    </section>
+
+    <section class="step step-send" aria-labelledby="h-send">
+      <h2 id="h-send"><span class="num" aria-hidden="true">6</span>Send it</h2>
+      <ul class="checklist" id="checklist"></ul>
+      <button type="button" class="btn-primary" id="download">Download the file</button>
+      <p class="hint" id="size-note"></p>
+    </section>
+  </main>
+
+  <aside class="preview" aria-label="Preview">
+    <div class="preview-bar">
+      <span class="label">Preview</span>
+      <div class="seg" role="group" aria-label="Screen">
+        <button type="button" data-device="desktop" aria-pressed="true">Computer</button>
+        <button type="button" data-device="phone" aria-pressed="false">Phone</button>
+      </div>
+      <button type="button" class="btn-quiet" id="open-preview">Open large</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="frame-box" id="frame-box"><iframe id="frame" title="Preview of the work’s page"></iframe></div>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+</body>
+</html>

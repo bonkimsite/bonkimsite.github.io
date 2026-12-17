@@ -1,0 +1,593 @@
+/* Bon Kim — portfolio stylesheet.
+   Hand-written for this site. Text is set in IBM Plex Mono, with Noto Sans KR
+   for Korean (both SIL OFL 1.1, shipped in assets/fonts/). */
+
+/* ---------------------------------------------------------------- fonts --- */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/ibm-plex-mono-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/ibm-plex-mono-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Subset of Noto Sans KR cut from the site's text (Hangul, Hanja, CJK punct). */
+@font-face {
+  font-family: 'Noto Sans KR';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/noto-sans-kr-cjk-subset.woff2') format('woff2');
+  unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+3400-4DBF, U+4E00-9FFF,
+                 U+AC00-D7AF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+:root {
+  --font: 'IBM Plex Mono', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', monospace;
+  --ink: #000;
+  --ink-soft: rgba(0, 0, 0, 0.85);
+  --paper: #ebebeb;
+  --scrim: rgba(0, 0, 0, 0.53);
+  --pad: 2rem;
+  --chrome-top: 7.374rem;
+  --measure: 90%;
+  --fs-base: 1.3rem;
+}
+
+body.kind-work        { --chrome-top: 8.878rem; }
+body.kind-cv          { --measure: 73%; }
+body.kind-exhibitions { --chrome-top: 0; background: #000; color: #fff; }
+
+/* Text is resized inline with --type-scale. It multiplies the base size its
+   text class declares (--fs-base), never the parent's already-scaled size, so
+   nested spans that repeat the same scale do not compound. */
+@property --type-scale {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+/* ------------------------------------------------------------- baseline --- */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Everything is sized in rem, and the root grows with the screen's width:
+   9px on a phone, about 13.7px at 1440px wide, 15px from 1740px up. */
+html {
+  font-size: 14px;
+  font-size: clamp(9px, calc(0.45vw + 7.2px), 15px);
+  -webkit-text-size-adjust: 100%;
+}
+html:has([id^="scroll"]) { scroll-behavior: smooth; }
+
+html.lightbox-open { overflow: hidden; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 2;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where([style*="--type-scale"]) { font-size: calc(var(--fs-base) * var(--type-scale)); }
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:active, .fig-link:active { opacity: 0.7; }
+
+h1, h2 { margin: 0; line-height: 2; }
+h1 { --fs-base: 1.35rem; font-size: calc(var(--fs-base) * var(--type-scale)); font-weight: 700; letter-spacing: 0; }
+h2 { --fs-base: 1.2rem; font-size: calc(var(--fs-base) * var(--type-scale)); font-weight: 600; letter-spacing: 0; }
+
+hr { display: block; height: 1px; border: 0; background: rgba(0, 0, 0, 0.75); }
+
+sub { position: relative; vertical-align: baseline; top: 0.3em; }
+sup { position: relative; vertical-align: baseline; top: -0.4em; }
+
+/* Bon's text styles, as her pages name them. */
+.small           { --fs-base: 1.3rem;  font-size: calc(var(--fs-base) * var(--type-scale)); font-weight: 400; line-height: 2;   letter-spacing: -0.02em;  display: inline-block; }
+.small:has(.masonry) { display: block; }
+.small-white     { --fs-base: 1.3rem;  font-size: calc(var(--fs-base) * var(--type-scale)); font-weight: 400; line-height: 2;   letter-spacing: -0.02em;  color: #fff; display: block; }
+.bodyoftextlight { --fs-base: 1.05rem; font-size: calc(var(--fs-base) * var(--type-scale)); font-weight: 400; line-height: 2;   color: var(--ink-soft);   display: block; }
+.reading         { --fs-base: 1.85rem; font-size: calc(var(--fs-base) * var(--type-scale)); font-weight: 400; line-height: 1.8; letter-spacing: -0.08em;  display: block; }
+.reading-text    { --fs-base: 1.2rem;  font-size: calc(var(--fs-base) * var(--type-scale)); font-weight: 400; line-height: 2;   letter-spacing: -0.008em; display: block; }
+.small-caps      { font-variant: small-caps; text-transform: lowercase; }
+
+ol { margin: 0; padding: 0 0 0 2.5em; }
+ul { margin: 0; padding: 0 0 0 2em; }
+blockquote { margin: 0; padding: 0 0 0 2em; }
+
+[id^="scroll"] { scroll-margin-top: var(--chrome-top); }
+
+/* --------------------------------------------------------------- themes --- */
+.theme-dark body, .theme-dark { color: #fff; }
+.theme-dark .site-header a,
+.theme-dark .site-footer,
+.theme-dark .site-footer a { color: #fff; }
+
+/* ---------------------------------------------------------- background ---- */
+/* A full-screen photo behind the page (the home page). */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #000;
+}
+.bg picture,
+.bg img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.bg img {
+  object-fit: var(--bg-fit, cover);
+  object-position: var(--bg-pos, 50% 50%);
+}
+
+/* -------------------------------------------------------------- header ---- */
+/* Pinned to the top: the name on the left, the menu on the right. */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  width: 100%;
+  max-width: 98%;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: var(--pad);
+  pointer-events: none;
+}
+.site-header a { pointer-events: auto; }
+
+.site-title { font-size: calc(1.35rem * 1.25); font-weight: 700; line-height: 2; }
+
+.site-nav {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2em;
+  font-size: calc(1.2rem * 0.95);
+  font-weight: 600;
+  line-height: 2;
+  white-space: nowrap;
+}
+.site-nav a { padding: 0 0.6em; line-height: 1.28; }
+.site-nav .nav-works   { order: 1; }
+.site-nav .sep-1       { order: 2; }
+.site-nav .nav-cv      { order: 3; }
+.site-nav .sep-2       { order: 4; }
+.site-nav .nav-contact { order: 5; }
+.site-nav .sep { margin: 0 0.9em; }
+
+/* The page you are on: bold black text on a white box. */
+.site-nav a[aria-current='page'] {
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- main ---- */
+.site-main {
+  flex: 1 0 auto;
+  padding: var(--chrome-top) 0 0;
+}
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+.page-wide { max-width: 100%; }
+
+.work-sidebar-mobile { display: none; }
+
+/* -------------------------------------------------------------- footer ---- */
+.site-footer {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 99%;
+  margin: 0 auto;
+  padding: var(--pad);
+}
+.theme-dark .site-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+.footer-mobile { display: none; }
+
+/* Footer links are underlined blue on inner pages, plain white on the home page. */
+.footer-desktop a {
+  color: rgb(18, 122, 203);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.theme-dark .footer-desktop a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------ galleries --- */
+/* Masonry: three columns of thumbnails (two on tablets, one on phones). Each
+   box's position is worked out by the build (see build/lib.js) in container-
+   query units plus fixed rem gaps, so no script runs in the browser. */
+.masonry {
+  container-type: inline-size;
+  position: relative;
+  margin: 0;
+  height: var(--h3);
+}
+.masonry .fig {
+  position: absolute;
+  left: var(--x3);
+  top: var(--y3);
+  width: var(--w3);
+  margin: 0;
+  aspect-ratio: var(--ar);
+}
+
+@media (max-width: 900px) {
+  .masonry { height: var(--h2); }
+  .masonry .fig {
+    left: var(--x2);
+    top: var(--y2);
+    width: var(--w2);
+  }
+}
+@media (max-width: 767px) {
+  .masonry { height: var(--h1); }
+  .masonry .fig {
+    left: var(--x1);
+    top: var(--y1);
+    width: var(--w1);
+  }
+}
+
+@supports not (width: 1cqw) {
+  .masonry { height: auto; display: flex; flex-direction: column; gap: 1.5rem; }
+  .masonry .fig { position: static; width: 100%; }
+}
+
+/* Even tiles, a set number per row (the drawings on Breath Casting). */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: var(--gap, 1rem);
+  align-items: start;
+}
+.tiles .fig {
+  display: block;
+  width: 100%;
+}
+
+/* A figure: a photo or a video, with an optional caption. In running content
+   it is as wide as its column unless it sets --w. vertical-align: bottom keeps
+   stray space from opening under it, and photos set side by side flush. */
+.fig {
+  display: inline-block;
+  vertical-align: bottom;
+  width: var(--w, 100%);
+  margin: 0;
+  position: relative;
+}
+.fig > a { display: block; position: relative; height: 100%; }
+.fig img { width: 100%; height: auto; }
+
+/* A photo given a fixed height (--limit-h) instead of a width. */
+.fig-limit-h {
+  width: fit-content;
+  max-width: 100%;
+}
+.fig-limit-h img {
+  height: var(--limit-h);
+  width: auto;
+  max-width: 100%;
+}
+
+/* Embedded video player (youtube-nocookie, lazy). */
+.fig-video { aspect-ratio: var(--ar, 16 / 9); }
+.fig iframe.video { width: 100%; height: 100%; border: 0; display: block; }
+.video-link { text-decoration: underline; }
+
+.masonry .fig img { height: 100%; object-fit: cover; }
+
+/* Captions sit under a figure; in a masonry they cover the thumbnail and show
+   on hover or keyboard focus. */
+.fig figcaption {
+  --fs-base: 1.25rem;
+  font-size: calc(var(--fs-base) * var(--type-scale));
+  font-weight: 400;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.83);
+  margin-top: 0.5em;
+}
+.masonry .fig figcaption {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.masonry .fig:hover figcaption,
+.masonry .fig:has(:focus-visible) figcaption { opacity: 1; }
+
+/* -------------------------------------------------------------- columns --- */
+/* A row on a twelve-column grid: each .col sets how many columns it spans
+   (--span), most often 9 for the photos and 3 for the credits beside them. */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap, 1rem);
+  align-items: start;
+  margin: 0;
+}
+.cols + .cols { margin-top: 1rem; }
+.col {
+  grid-column: span var(--span, 12);
+  min-width: 0;
+}
+
+/* A row whose columns simply share the width equally (photos side by side). */
+.cols-equal {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.cols-equal > .col { grid-column: auto; }
+
+/* Works added with the form: each photo, text or video is a block, one blank
+   line of body text apart. */
+.work-block + .work-block { margin-top: 2.6rem; }
+
+/* -------------------------------------------------------------- mobile ---- */
+@media (max-width: 767px) {
+  .only-desktop { display: none; }
+  .footer-desktop { display: none; }
+  .footer-mobile { display: block; }
+
+  .bg img {
+    object-position: var(--bg-pos-phone, var(--bg-pos, 50% 50%));
+  }
+
+  /* --- mobile homepage: portrait photo, stacked left nav, compact footer --- */
+  body.kind-home .site-header {
+    max-width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.8rem 1.25rem;
+  }
+  body.kind-home .site-title {
+    font-size: calc(1.3rem * 2);
+    line-height: 3.65;
+    font-weight: 700;
+  }
+  body.kind-home .site-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 3.5rem;
+    font-size: calc(1.3rem * 1.4);
+    line-height: 2.35;
+    font-weight: 400;
+  }
+  body.kind-home .site-nav a { padding: 0; line-height: inherit; }
+  body.kind-home .site-nav .sep { display: none; }
+  body.kind-home .site-nav .nav-cv      { order: 1; }
+  body.kind-home .site-nav .nav-works   { order: 2; }
+  body.kind-home .site-nav .nav-contact { order: 3; }
+
+  body.kind-home .site-footer {
+    max-width: 100%;
+    padding: 0 3.03rem 1.35rem;
+  }
+  body.kind-home .footer-mobile {
+    line-height: 2;
+    font-weight: 400;
+  }
+
+  /* --- mobile inner header: Bon Kim left, CV / Works / Contact right --- */
+  body:not(.kind-home) .site-header {
+    max-width: 100%;
+    align-items: baseline;
+    padding: 2.2rem 2.75rem 1.5rem 2.4rem;
+  }
+  body:not(.kind-home) .site-title {
+    font-size: calc(1.3rem * 1.6);
+    line-height: 2;
+    font-weight: 700;
+  }
+  body:not(.kind-home) .site-nav {
+    font-size: calc(1.3rem * 1.2);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+  body:not(.kind-home) .site-nav .nav-cv      { order: 1; }
+  body:not(.kind-home) .site-nav .sep-1       { order: 2; }
+  body:not(.kind-home) .site-nav .nav-works   { order: 3; }
+  body:not(.kind-home) .site-nav .sep-2       { order: 4; }
+  body:not(.kind-home) .site-nav .nav-contact { order: 5; }
+  body:not(.kind-home) .site-nav a { padding: 0 0.5em; }
+  body:not(.kind-home) .site-nav .sep { margin: 0 0.45em; }
+  body:not(.kind-home) .site-nav a[aria-current='page'] {
+    background: #fff;
+    color: #000;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* --- mobile inner footer: right-aligned IG icon + link + copyright --- */
+  body:not(.kind-home) .site-footer {
+    max-width: 100%;
+    padding: 0 3.03rem 2rem;
+  }
+  .footer-mobile-row {
+    text-align: right;
+    font-size: calc(1.3rem * 0.76);
+    font-weight: 700;
+    line-height: 2;
+    color: #000;
+  }
+  .footer-mobile-row a {
+    color: rgb(52, 29, 255);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .footer-mobile-copy { color: #000; }
+  .ig-icon {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.18em;
+    margin-right: 0.12em;
+  }
+
+  /* --- mobile works index: tighter inset --- */
+  body.kind-works { --chrome-top: 8.16rem; }
+  body.kind-works .page-wide { padding: 0.8rem; }
+
+  /* --- mobile CV --- */
+  body.kind-cv { --measure: 100%; --chrome-top: 8.16rem; }
+  body.kind-cv .page { padding: 2.3rem 4.2rem; }
+  body.kind-cv .page a { color: rgba(0, 8, 255, 0.85) !important; font-weight: 600; }
+
+  /* --- mobile Contact --- */
+  body.kind-contact { --measure: 100%; --chrome-top: 8.16rem; }
+  body.kind-contact .page { padding: 2.8rem 3.03rem; }
+  body.kind-contact .page .col .small {
+    --type-scale: 1.4;
+    font-size: calc(1.3rem * 1.4);
+  }
+  body.kind-contact .page .col a {
+    display: inline-block;
+    margin-bottom: 1.2em;
+    text-decoration: underline;
+  }
+  body.kind-contact .page hr { margin-top: 32rem; }
+
+  /* --- mobile work pages --- */
+  body.kind-work { --chrome-top: 8.16rem; }
+  body.kind-work .page { padding: 0.8rem; }
+
+  .work-title { font-size: 1.6rem; }
+  .work-title--compact { font-size: 1.4rem; }
+  .work-title--mourning {
+    display: block !important;
+    font-size: 1.88rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .cols { display: block; }
+  .col { margin-bottom: var(--gap, 1rem); }
+  .work-sidebar-desktop { display: none; }
+  .work-sidebar-mobile { display: block; margin-top: 2rem; }
+  .fig.fig-phone-full { width: 100%; }
+
+  /* Tiles keep their columns on phones, with a tighter gap. */
+  .tiles { gap: calc(var(--gap, 1rem) * 0.4); }
+}
+
+/* ------------------------------------------------------------ lightbox ---- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  padding: 2rem;
+}
+.lightbox[hidden] { display: none; }
+
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+.lightbox-btn {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: 400 1.6rem/1 sans-serif;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.lightbox-btn:hover { background: rgba(255, 255, 255, 0.28); }
+.lightbox-close { top: 1.25rem; right: 1.25rem; }
+.lightbox-prev  { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+.lightbox-next  { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+.lightbox-btn[hidden] { display: none; }
+
+/* ------------------------------------------------------------- a11y ------- */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

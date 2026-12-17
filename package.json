@@ -1,0 +1,17 @@
+{
+  "name": "bon-kim-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bon Kim's portfolio: a static site for GitHub Pages.",
+  "scripts": {
+    "build": "node build/build.js",
+    "fonts": "node build/fetch-fonts.js",
+    "check": "node build/check.js",
+    "import": "node build/import-work.js",
+    "all": "npm run build && npm run fonts && npm run check",
+    "serve": "npx --yes http-server site -p 8899 -c-1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
